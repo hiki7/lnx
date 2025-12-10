@@ -1,0 +1,30 @@
+- name: Install auditd
+  apt:
+    name:
+      - auditd
+      - audispd-plugins
+    state: present
+    update_cache: true
+
+- name: Deploy audit rules
+  copy:
+    src: hardening.rules
+    dest: /etc/audit/rules.d/hardening.rules
+    owner: root
+    group: root
+    mode: "0640"
+  notify: load audit rules
+
+- name: Install sudoers alert helper
+  copy:
+    src: audit-sudoers-alert
+    dest: /usr/local/bin/audit-sudoers-alert
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Ensure auditd enabled
+  systemd:
+    name: auditd
+    enabled: true
+    state: started

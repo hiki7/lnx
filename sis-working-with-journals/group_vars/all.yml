@@ -1,0 +1,4 @@
+app_name: loglab-demo
+app_user: loglab
+app_dir: /opt/loglab-demo
+journal_tools_dir: /usr/local/bin

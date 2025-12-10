@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+pattern="${1:-}"
+since="${2:-"today"}"
+
+if [[ -z "$pattern" ]]; then
+  echo "Usage: journal-search <pattern> [since]"
+  echo "Example: journal-search Heartbeat \"-5 minutes\""
+  exit 1
+fi
+
+if journalctl -h 2>/dev/null | grep -q -- " -g "; then
+  exec journalctl --since "$since" -g "$pattern" --output=short-iso
+else
+  exec journalctl --since "$since" --output=short-iso | grep -i -- "$pattern"
+fi

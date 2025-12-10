@@ -1,0 +1,8 @@
+- name: SIS Working with journals
+  hosts: lab
+  become: true
+  roles:
+    - journald
+    - loglab_app
+    - journal_tools
+    - auditd_hardening

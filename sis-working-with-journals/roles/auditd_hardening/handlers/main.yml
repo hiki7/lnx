@@ -1,0 +1,8 @@
+- name: load audit rules
+  command: augenrules --load
+  notify: restart auditd
+
+- name: restart auditd
+  systemd:
+    name: auditd
+    state: restarted

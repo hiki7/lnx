@@ -1,0 +1,39 @@
+- name: Create app user
+  user:
+    name: "{{ app_user }}"
+    system: true
+    shell: /usr/sbin/nologin
+
+- name: Create app directory
+  file:
+    path: "{{ app_dir }}"
+    state: directory
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+    mode: "0755"
+
+- name: Deploy demo app
+  copy:
+    src: loglab_demo.py
+    dest: "{{ app_dir }}/loglab_demo.py"
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+    mode: "0755"
+  notify: restart loglab
+
+- name: Install systemd unit
+  template:
+    src: loglab-demo.service.j2
+    dest: "/etc/systemd/system/{{ app_name }}.service"
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - daemon-reload
+    - restart loglab
+
+- name: Enable and start app
+  systemd:
+    name: "{{ app_name }}"
+    enabled: true
+    state: started

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+since="${1:-"-24 hours"}"
+echo "Errors and warnings since $since"
+echo "--------------------------------"
+exec journalctl --since "$since" -p warning --output=short-iso

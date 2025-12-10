@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+unit="${1:-}"
+if [[ -z "$unit" ]]; then
+  echo "Usage: journal-watch <systemd-unit>"
+  exit 1
+fi
+
+exec journalctl -fu "$unit" --output=short-iso

@@ -1,0 +1,12 @@
+- name: Install journal tools
+  copy:
+    src: "{{ item }}"
+    dest: "{{ journal_tools_dir }}/{{ item }}"
+    owner: root
+    group: root
+    mode: "0755"
+  loop:
+    - journal-watch
+    - journal-search
+    - journal-units
+    - journal-errors

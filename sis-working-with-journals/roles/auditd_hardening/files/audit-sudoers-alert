@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+since="${1:-"5 minutes ago"}"
+
+if ! command -v ausearch >/dev/null 2>&1; then
+  echo "ausearch not found. Install auditd."
+  exit 1
+fi
+
+events="$(ausearch -k sudoers-change --start "$since" 2>/dev/null | tail -80 || true)"
+if [[ -n "$events" ]]; then
+  logger -t audit-alert "SUDOERS CHANGE DETECTED. Recent events:\n$events"
+  echo "Alert written to journal."
+else
+  echo "No sudoers changes since $since."
+fi

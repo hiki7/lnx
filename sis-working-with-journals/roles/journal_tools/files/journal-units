@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+since="${1:-"-1 hour"}"
+
+echo "Recent logs by unit since: $since"
+echo "--------------------------------"
+journalctl --since "$since" --output=json \
+  | jq -r '._SYSTEMD_UNIT // empty' \
+  | sort | uniq -c | sort -nr | head -20
